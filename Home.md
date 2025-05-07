@@ -3,7 +3,7 @@
 ## 1. Introducción
 
 ### Resumen del Proyecto
-El proyecto final de la asignatura de Redes y Comunicación de Datos busca el diseño, configuración y simulación de una red corporativa moderna utilizando Cisco Packet Tracer. El objetivo es implementar una infraestructura de red eficiente y segura, integrando IPv4 e IPv6, VPN IPsec, y una solución de seguimiento remoto de empleados.
+El proyecto final de la asignatura de Redes y Comunicación de Datos tiene como objetivo diseñar, configurar y simular una red corporativa moderna utilizando Cisco Packet Tracer. Este proyecto busca integrar los conocimientos adquiridos en el curso, aplicándolos a un escenario empresarial donde se requiere una infraestructura de red eficiente, segura y escalable. La red propuesta debe ser capaz de soportar las necesidades operativas y de monitoreo de la empresa, permitiendo el crecimiento futuro mediante la implementación de tecnologías actuales como IPv4 e IPv6. Además, se implementará una VPN IPsec para garantizar la seguridad de las comunicaciones entre las intranets de diferentes sedes, asegurando la protección de la información y la interoperabilidad de los protocolos de red.
 
 ### Objetivos
 - Diseñar y configurar una red corporativa utilizando Cisco Packet Tracer.
@@ -12,7 +12,9 @@ El proyecto final de la asignatura de Redes y Comunicación de Datos busca el di
 - Configurar filtros de paquetes, protocolos de enrutamiento y migración de IPv6.
 
 ### Importancia
-La implementación de redes eficientes y seguras es fundamental en el entorno empresarial actual, especialmente con el crecimiento de dispositivos conectados y la necesidad de garantizar la seguridad y la interoperabilidad en redes corporativas.
+La implementación de redes eficientes y seguras es crucial en el entorno empresarial actual, donde las organizaciones dependen cada vez más de infraestructuras tecnológicas robustas para operar de manera continua. Con el crecimiento de dispositivos conectados y la expansión de servicios digitales, las redes deben ser capaces de manejar un alto volumen de datos, garantizar la seguridad y ofrecer escalabilidad para adaptarse al futuro. En este contexto, la transición a IPv6 se vuelve esencial, ya que IPv4 ha llegado a su límite, lo que hace necesario un esquema de direccionamiento que sea capaz de cubrir la creciente demanda de dispositivos conectados.
+
+Además, la seguridad es un componente fundamental, ya que las empresas deben proteger su infraestructura contra amenazas cibernéticas. La implementación de VPN IPsec asegura la confidencialidad de las comunicaciones entre sedes remotas, protegiendo la información sensible. Al mismo tiempo, la solución de seguimiento remoto de empleados utilizando tecnología BLE mejora la seguridad interna y optimiza la gestión de recursos humanos, proporcionando un monitoreo en tiempo real. De esta manera, el proyecto no solo busca crear una red eficiente, sino también garantizar la protección de la infraestructura y la mejora operativa dentro de la organización.
 
 ## 2. Metodología
 
