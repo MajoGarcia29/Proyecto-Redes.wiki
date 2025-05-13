@@ -19,10 +19,25 @@ Además, la seguridad es un componente fundamental, ya que las empresas deben pr
 ## 2. Metodología
 
 ### Diseño de la Red
-Se desarrolló un esquema de direccionamiento IPv4 e IPv6, tomando en cuenta los requerimientos de red para la topología propuesta en la Figura 1. Se configuraron subredes adecuadas para cada parte de la red corporativa.
+
+Se desarrolló un esquema de direccionamiento **IPv4** e **IPv6**, tomando en cuenta los requerimientos de red para la topología propuesta. Para la implementación de la red, se planificaron subredes adecuadas para cada segmento de la red corporativa. Esto incluye la creación de redes para diferentes áreas como la **DMZ**, las intranets de **Bogotá** y **Madrid**, y las conexiones entre **ISP_NET**, **ISP_BOG**, **ISP_ESP** y **ISP_FL**. A través de una planificación adecuada de las subredes, se asignaron rangos de direcciones que garantizan una correcta segmentación y comunicación entre los dispositivos y servicios de la red.
+
+Para la interconexión de los diferentes dispositivos, se utilizaron direcciones **IPv4** como la principal para las comunicaciones internas, mientras que **IPv6** se utilizó en algunas áreas específicas, como la **DMZ** y para futuras ampliaciones de la red. La distribución de direcciones **IPv6** se hizo de manera eficiente para permitir la escalabilidad futura de la red sin tener que reconfigurar la infraestructura.
+
+Se configuraron **subredes** tanto para los servicios internos como para los usuarios, así como también se implementaron direcciones **IPv6** en la red de **Bogotá** e **IPv6** en la red de **Madrid**, asegurando que el direccionamiento esté alineado con las políticas de red de la organización.
 
 ### Implementación en Cisco Packet Tracer
-Se montó la topología en Cisco Packet Tracer utilizando routers (2811), switches (2960 y 3650) y configuraciones adecuadas para cada dispositivo. Se aplicaron las configuraciones necesarias para garantizar el funcionamiento correcto de la red.
+
+La topología propuesta se montó en **Cisco Packet Tracer** utilizando **routers** (modelo **2811**), **switches** (modelos **2960** y **3650**), y se aplicaron configuraciones adecuadas para cada tipo de dispositivo. Los routers **2811** fueron utilizados para gestionar el tráfico entre las distintas redes, configurando adecuadamente **EIGRP** y **OSPF** para garantizar el enrutamiento eficiente entre las diferentes intranets.
+
+En los switches **2960** y **3650**, se configuraron **VLANs** para segmentar el tráfico de las diferentes áreas de la red, como la red **interna**, la red de **servidores**, y las redes de **invitados**. La configuración de VLANs fue crucial para garantizar el aislamiento de los diferentes tipos de tráfico, lo cual mejora la seguridad y el rendimiento de la red.
+
+Además, se configuraron diversos servicios de red en los dispositivos, como servidores **DHCP** y **DNS** para la resolución de direcciones y la asignación dinámica de direcciones IP. Se implementaron también **VPNs IPsec** para garantizar la seguridad de las comunicaciones entre las intranets de Bogotá y Madrid.
+
+Los ajustes de configuración fueron aplicados para garantizar el funcionamiento correcto de la red, y se realizaron pruebas de conectividad entre las diferentes sedes y servicios, asegurando que el tráfico IPv4 e IPv6 fluya correctamente entre los diferentes segmentos de la red.
+
+![image](https://github.com/user-attachments/assets/5f8387e5-e85f-43c8-9f7b-619e81059320)
+
 
 ### Servicios Configurados
 
