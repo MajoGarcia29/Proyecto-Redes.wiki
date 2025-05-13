@@ -33,8 +33,90 @@ Se documenta el direccionamiento de la red en IPv4 e IPv6, con la configuración
 
 ### Filtros y Seguridad
 
-
-### Protocolos de Enrutamiento y VLANs
+# Configuración de Protocolos de Enrutamiento y VPN
+## Configuración de **EIGRP** en **ISP_NET** y Routers de Frontera
+En **ISP_NET** y los routers de frontera (**ISP_BOG**, **ISP_ESP**), configuramos **EIGRP** para manejar el enrutamiento entre las redes de las intranets.
+### Comandos utilizados en **ISP_NET**:
+```bash
+router eigrp 100
+ network 10.0.0.0 0.0.0.255
+ no auto-summary
+```
+### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
+```bash
+router eigrp 100
+ network 10.0.0.0 0.0.0.255
+ no auto-summary
+```
+### Imagen de la configuración de **EIGRP**
+_Aquí puedes insertar una imagen de la configuración de **EIGRP** en **ISP_NET**, **ISP_BOG**, y **ISP_ESP_._
+## Configuración de **OSPFv2** en **ISP_FL**
+En **ISP_FL**, configuramos **OSPFv2** para manejar el enrutamiento **IPv4** entre las redes internas y el tráfico hacia las intranets de **ISP_NET** y **ISP_BOG**.
+### Comandos utilizados en **ISP_FL**:
+```bash
+router ospf 1
+ network 10.0.0.0 0.0.0.255 area 0
+```
+### Imagen de la configuración de **OSPFv2** en **ISP_FL**
+_Aquí puedes insertar una imagen de la configuración de **OSPFv2** en **ISP_FL_._
+## Configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
+### Objetivo
+La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**.
+### Fase 1: Configuración de **ISAKMP** para la autenticación
+Primero configuramos la **fase 1** de la VPN, que es responsable de la autenticación y establecimiento de la conexión.
+### Comandos utilizados en **ISP_BOG** y **ISP_ESP**:
+```bash
+crypto isakmp policy 10
+ encryption aes 256
+ hash sha
+ authentication pre-share
+ group 2
+ lifetime 86400
+```
+### Fase 2: Configuración de **IPsec** para el cifrado
+Una vez que la **fase 1** se establece, configuramos **IPsec** para cifrar el tráfico de la red que atraviesa el túnel.
+### Comandos utilizados en **ISP_BOG** y **ISP_ESP**:
+```bash
+crypto ipsec transform-set ESP-AES-SHA esp-aes esp-sha-hmac
+```
+### Configuración del **crypto map** y su aplicación a las interfaces de salida
+Para que los routers envíen el tráfico a través del túnel, se configuró un **crypto map** que aplica la política de **IPsec**.
+### Comandos utilizados en **ISP_BOG** y **ISP_ESP**:
+```bash
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 80.106.81.17  # Dirección de ISP_ESP (desde ISP_BOG)
+ set transform-set ESP-AES-SHA
+ match address 101  # ACL para el tráfico que debe pasar por el túnel
+```
+### Aplicación del **crypto map** a la interfaz de salida
+```bash
+interface Serial0/2/1  # O la interfaz correspondiente
+ crypto map VPN-MAP
+```
+### Configuración de la ACL para definir qué tráfico pasa por el túnel
+Se creó una **ACL** para especificar qué tráfico debe ser enviado a través del túnel.
+### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
+```bash
+ip access-list extended VPN_TRAFFIC
+ permit ip 10.0.0.0 0.0.0.255 10.0.0.0 0.0.0.255
+```
+### Imagen de la configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
+_Aquí puedes insertar una imagen que muestre la configuración de **VPN IPsec** en **ISP_BOG** e **ISP_ESP_._
+### Verificación del túnel VPN IPsec
+Una vez configurado, puedes verificar el estado del túnel **ISAKMP** (Fase 1) y **IPsec** (Fase 2):
+- **Verificar la fase 1 (ISAKMP)**:
+```bash
+show crypto isakmp sa
+```
+- **Verificar la fase 2 (IPsec)**:
+```bash
+show crypto ipsec sa
+```
+- **Verificar la conectividad**:
+```bash
+ping 10.0.0.2  # Desde ISP_BOG a ISP_ESP
+ping 10.0.0.1  # Desde ISP_ESP a ISP_BOG
+```
 
 
 ### Aplicación "Employee Tracker"
