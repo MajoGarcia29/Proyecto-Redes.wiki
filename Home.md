@@ -148,13 +148,34 @@ La solución de seguimiento remoto de empleados fue desarrollada utilizando beac
 ## 5. Retos y Soluciones
 
 ### Desafíos Técnicos
+## Problemas Encontrados Durante la Configuración
+
+### Configuración del DHCP y DNS Server
+
+Durante la configuración del **DHCP** y del **DNS Server**, surgieron varios errores que dificultaron el proceso de implementación. A pesar de seguir la configuración estándar, se presentaron problemas relacionados con la asignación de direcciones IP dinámicas y la resolución de nombres en la red. Estos errores requirieron ajustes adicionales en los parámetros del servidor y en la configuración de las interfaces, lo que generó un retraso en la correcta operación de estos servicios.
+
+### Configuración de la VPN IPsec
+
+En cuanto a la **VPN IPsec**, uno de los principales desafíos fue la confusión que ocurrió al momento de introducir los primeros comandos de configuración. Hubo un problema de compatibilidad de versiones entre los dispositivos, lo que impidió que los comandos fueran interpretados correctamente en las primeras pruebas. Este problema se resolvió después de revisar la versión del software y realizar ajustes en los comandos, lo que permitió que la configuración del túnel IPsec fuera exitosa.
+
 
 ### Soluciones Implementadas
-.
+## Soluciones Implementadas
+
+### Soluciones para el DHCP y DNS Server
+
+Para solucionar los errores que surgieron durante la configuración del **DHCP** y el **DNS Server**, implementamos varias medidas correctivas. Primero, revisamos las configuraciones de las interfaces de red y las subredes asignadas a los servidores. Se realizaron ajustes en la **configuración de alcance del DHCP**, asegurándonos de que las direcciones IP dinámicas no se solaparan con las estáticas ya asignadas a otros dispositivos de la red.
+
+En cuanto al **DNS Server**, verificamos que las configuraciones de reenvío de solicitudes DNS estuvieran correctas. Después de realizar ajustes en la configuración de los servidores DNS primarios y secundarios, además de reiniciar los servicios, el servidor comenzó a resolver correctamente los nombres de dominio en la red.
+
+### Soluciones para la Configuración de la VPN IPsec
+
+En cuanto al problema de compatibilidad de versiones en la configuración de la **VPN IPsec**, la solución consistió en realizar una verificación exhaustiva de la versión de **Cisco IOS** utilizada en los dispositivos. Tras identificar que algunos comandos no eran compatibles con la versión instalada, actualizamos el software de los dispositivos involucrados.
+
+Además, ajustamos la configuración de **ISAKMP** y **IPsec** para que fueran compatibles con las versiones más antiguas de **Cisco IOS**. Este ajuste permitió que los comandos fueran interpretados correctamente y, finalmente, el túnel IPsec se estableció sin más problemas. También, se revisaron los parámetros de cifrado y autenticación para asegurarnos de que estuvieran alineados con las mejores prácticas de seguridad.
+
 
 ## 6. Conclusiones y Recomendaciones
-
-### Resumen del Proyecto
 
 ### Recomendaciones
 
@@ -166,5 +187,7 @@ Cada miembro del equipo participó activamente en el diseño y la implementació
 
 
 ## 8. Referencias
+[1]Jonathan Cortes, "Configuración para IPv6 - OSPFv3," *YouTube*, 7 julio 2014. [Video]. Disponible en: https://youtu.be/2tLgFSYBpok?si=u6ZuiTG-uNRj_d8
+[2]Networking Academy, "IPSec Site to Site VPN Tunnel Configuration on Packettracer | Networking Academy | #ipsec | #tunnel," *YouTube*, hace 2 años. [Video]. Disponible en: https://youtu.be/eBo1eujuDM0?si=K9a4TlzA1H-vSS0F
 
 
