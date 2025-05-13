@@ -38,18 +38,19 @@ Se documenta el direccionamiento de la red en IPv4 e IPv6, con la configuración
 En **ISP_NET** y los routers de frontera (**ISP_BOG**, **ISP_ESP**), configuramos **EIGRP** para manejar el enrutamiento entre las redes de las intranets.
 ### Comandos utilizados en **ISP_NET**:
 ```bash
-router eigrp 100
- network 10.0.0.0 0.0.0.255
+router eigrp 80
+ network 10.0.0.0 0.0.0.3
  no auto-summary
 ```
 ### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
 ```bash
-router eigrp 100
- network 10.0.0.0 0.0.0.255
+router eigrp 80
+ network 80.106.81.0 0.0.0.3  
  no auto-summary
+
 ```
-### Imagen de la configuración de **EIGRP**
-_Aquí puedes insertar una imagen de la configuración de **EIGRP** en **ISP_NET**, **ISP_BOG**, y **ISP_ESP_._
+### Configuración de **EIGRP**
+![image](https://github.com/user-attachments/assets/eb5d2c4a-1700-4392-a194-87f989d98f46)
 ## Configuración de **OSPFv2** en **ISP_FL**
 En **ISP_FL**, configuramos **OSPFv2** para manejar el enrutamiento **IPv4** entre las redes internas y el tráfico hacia las intranets de **ISP_NET** y **ISP_BOG**.
 ### Comandos utilizados en **ISP_FL**:
@@ -57,8 +58,21 @@ En **ISP_FL**, configuramos **OSPFv2** para manejar el enrutamiento **IPv4** ent
 router ospf 1
  network 10.0.0.0 0.0.0.255 area 0
 ```
-### Imagen de la configuración de **OSPFv2** en **ISP_FL**
-_Aquí puedes insertar una imagen de la configuración de **OSPFv2** en **ISP_FL_._
+### Configuración de **OSPFv2** en **ISP_FL**
+Se usaron los siguientes comandos de configuración con su respectiva respuesta:
+```bash
+ISP_FL(config)#router ospf 1
+ISP_FL(config-router)#network 80.106.81.10 0.0.0.0 area 0
+ISP_FL(config-router)#network 80.106.81.8 0.0.0.3 area 0
+ISP_FL(config-router)#network 80.106.81.12 0.0.0.0 area 0
+ISP_FL(config-router)#network 80.106.81.13 0.0.0.3 area 0
+ISP_FL(config-router)#exit
+ISP_FL(config)#exit
+ISP_FL#
+%SYS-5-CONFIG_I: Configured from console by console
+06:29:46: %OSPF-5-ADJCHG: Process 1, Nbr 80.106.81.9 on Serial0/2/0 from LOADING to FULL, Loading Done
+06:34:00: %OSPF-5-ADJCHG: Process 1, Nbr 80.106.81.14 on Serial0/0/1 from LOADING to FULL, Loading Done
+```
 ## Configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
 ### Objetivo
 La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**.
@@ -100,8 +114,9 @@ Se creó una **ACL** para especificar qué tráfico debe ser enviado a través d
 ip access-list extended VPN_TRAFFIC
  permit ip 10.0.0.0 0.0.0.255 10.0.0.0 0.0.0.255
 ```
-### Imagen de la configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
-_Aquí puedes insertar una imagen que muestre la configuración de **VPN IPsec** en **ISP_BOG** e **ISP_ESP_._
+### Salida de la configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
+![image](https://github.com/user-attachments/assets/d45bc3dd-659c-48c2-95cf-bdaf1d764c87)
+
 ### Verificación del túnel VPN IPsec
 Una vez configurado, puedes verificar el estado del túnel **ISAKMP** (Fase 1) y **IPsec** (Fase 2):
 - **Verificar la fase 1 (ISAKMP)**:
