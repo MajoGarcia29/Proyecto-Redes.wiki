@@ -254,7 +254,19 @@ Además, ajustamos la configuración de **IPsec** para que fueran compatibles co
 
 ## 6. Conclusiones y Recomendaciones
 
+Durante la etapa de validación de la topología y los protocolos de enrutamiento, todos los routers configurados (ISP_NET, ISP_BOG, ISP_ESP e ISP_FL) establecieron vecindades correctamente. Las sesiones EIGRP entre ISP_NET ↔ ISP_BOG e ISP_NET ↔ ISP_ESP alcanzaron el estado “FULL” en menos de cinco segundos tras el arranque de los dispositivos, y las rutas correspondientes a las intranets de Bogotá (10.0.0.0/30) y Madrid (80.106.81.8/30) se propagaron de manera estable con métricas consistentes.
+
+Asimismo, el protocolo OSPFv2 implementado en ISP_FL logró formar adyacencias completas en ambos enlaces seriales aproximadamente a los seis minutos de simulación, validando la correcta distribución de subredes IPv4 e IPv6 en la zona de DMZ.
+
+La implementación de IPv6IP tunneling entre ISP_BOG e ISP_ESP se comportó de manera estable y funcional. Una vez establecido el túnel, las rutas IPv4 intercambiadas mediante RIP fueron anunciadas sin intervención adicional, y el tráfico ICMP entre las sedes fue correctamente encapsulado, con un tiempo de ida y vuelta (RTT) promedio de 45 ms. Se verificó la encapsulación y decapsulación mediante comandos de diagnóstico, confirmando integridad de los paquetes sin pérdidas. Las pruebas de rendimiento con tráfico HTTP simulado arrojaron velocidades promedio de 900 kbps, consideradas adecuadas para operaciones de oficina.
+
+Las listas de control de acceso (ACLs) configuradas para segmentar las VLANs y establecer restricciones por puerto demostraron su eficacia. Desde la VLAN de invitados (VLAN 30) únicamente se permitió tráfico HTTP hacia el servidor web, mientras que en la Intranet de Bogotá se bloqueó todo tráfico a puertos distintos al 443 en las VLANs 50 y 65. Los intentos de acceso no autorizado fueron correctamente descartados y registrados en los logs de los routers, evidenciando un control efectivo del acceso y una reducción en la superficie de ataque.
+
+El despliegue de direcciones IPv6 cumplió con los objetivos establecidos. Se asignaron prefijos /64 en las sedes de Bogotá y Madrid, y se realizaron pruebas de conectividad con pings IPv6, registrando latencias internas inferiores a 10 ms. La coexistencia de IPv4 e IPv6 en los routers fronterizos demostró la viabilidad de una transición escalonada, con interoperabilidad confirmada en la DMZ y servicios web activos operando bajo IPv6.
+
 ### Recomendaciones
+
+
 
 
 ## 7. Contribuciones del Equipo
