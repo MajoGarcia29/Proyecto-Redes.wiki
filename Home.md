@@ -85,11 +85,15 @@ ISP_FL#
 ### Objetivo
 La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**, se utilizo RIP para la correcta conectividad 
 ### 
+
 ## Configuración del Túnel IPsec con RIP
 ##ISP_BOG
+
 ![Imagen de WhatsApp 2025-05-14 a las 09 41 50_a6eee6c3](https://github.com/user-attachments/assets/ebba4ab4-dfea-44b3-a8dd-f894129dcb35)
 ---
+
 ##ISP_ESP
+
 ![Imagen de WhatsApp 2025-05-14 a las 09 42 42_71095afc](https://github.com/user-attachments/assets/c6f1561d-fa6f-45e2-ae23-e1f6b623c10c)
 ---
 ### Descripción del Túnel IPsec con RIP
@@ -109,13 +113,19 @@ Se configuraron **Access Control Lists (ACLs)** en los routers para controlar el
 
 ### Configuración de las ACLs
 #Punto 7 Bog
+
 ![Imagen de WhatsApp 2025-05-14 a las 09 33 58_d9f10716](https://github.com/user-attachments/assets/1b0324c8-81cc-47bf-afe7-3f25c382e6b7)
+
 ##Punto 4 Bog
+
 ![Imagen de WhatsApp 2025-05-14 a las 09 34 17_bbbae4bf](https://github.com/user-attachments/assets/de02ecc5-43f8-4e94-8fed-a8125ae264ad)
 ---
 ##Punto 4 Mad
+
 ![Imagen de WhatsApp 2025-05-14 a las 09 38 41_2248dbb6](https://github.com/user-attachments/assets/fd06be4a-8ef6-4bad-b602-1982a40efff0)
+
 #Punto 7 Mad
+
 ![Imagen de WhatsApp 2025-05-14 a las 09 38 58_0f49f36b](https://github.com/user-attachments/assets/872666ae-af1d-4ddd-83f5-faf0a0cd8fbc)
 
 
