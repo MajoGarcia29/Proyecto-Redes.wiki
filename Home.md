@@ -192,7 +192,20 @@ if _name_ == "_main_":
 
 ## 4. Resultados y Análisis
 
----
+Durante la implementación y pruebas del proyecto, se desarrolló una aplicación denominada “tracker_app” con el objetivo de realizar seguimiento de empleados mediante comunicación en red. Sin embargo, esta versión inicial no funcionó adecuadamente debido a fallos de programación, por lo que se optó por utilizar comunicación UDP en lugar de TCP.
+
+En la etapa de validación de la topología y los protocolos de enrutamiento, todos los routers configurados (ISP_NET, ISP_BOG, ISP_ESP e ISP_FL) establecieron vecindad correctamente. Las sesiones EIGRP entre ISP_NET ↔ ISP_BOG e ISP_NET ↔ ISP_ESP alcanzaron el estado FULL en menos de 5 segundos tras el arranque de los routers. Las rutas hacia las intranets de Bogotá y Madrid se propagaron correctamente con métricas consistentes. En paralelo, OSPFv2 en ISP_FL formó adyacencias completas en ambos enlaces seriales alrededor del minuto 6 de simulación, confirmando la propagación exitosa de subredes IPv4 e IPv6 de la zona DMZ.
+
+En lugar de una VPN IPsec, se configuró un túnel IPv6IP entre ISP_BOG e ISP_ESP para permitir el transporte encapsulado de paquetes IPv6 sobre infraestructura IPv4. Tras establecer el túnel, las rutas IPv6 de ambas sedes fueron correctamente anunciadas y alcanzables. Se verificó conectividad mediante tráfico ICMPv6, con un RTT promedio de ~50 ms durante la simulación. El túnel mostró estabilidad sin pérdidas de paquetes ni fragmentaciones, y permitió validar la interoperabilidad dual-stack en ambos extremos.
+
+Las listas de acceso (ACLs) diseñadas para segmentar VLANs e imponer restricciones de puertos funcionaron correctamente. Por ejemplo, desde la VLAN 30 (invitados) solo fue posible acceder al servidor web por el puerto HTTP (80), mientras que en la Intranet Bogotá, la VLAN 50/65 bloqueó todo el tráfico salvo el destinado al puerto 443 (HTTPS). Todos los intentos de conexión no autorizados fueron descartados y registrados en los logs de los routers, lo cual demuestra una adecuada implementación de seguridad a nivel de red.
+
+El esquema de direccionamiento IPv6 funcionó conforme a lo planeado, con prefijos /64 en las sedes de Bogotá y Madrid. Se confirmaron pings v6 exitosos con latencias internas inferiores a 10 ms. La interoperabilidad entre IPv4 e IPv6 en los routers de borde fue satisfactoria, permitiendo el funcionamiento simultáneo de servicios Web sobre ambas pilas en la DMZ.
+
+Respecto a la comunicación entre el servidor web y la Intranet Madrid a través de internet, se presentó un fallo de conexión crítico. Esto se debió a la configuración fija del túnel con política de peso: el túnel en el lado del servidor descartaba sistemáticamente el primer paquete, mientras que el PC en Madrid únicamente recibía el último paquete con número de secuencia incorrecto, descartando así la conexión HTTP y HTTPS. Este error impidió el correcto establecimiento de sesiones seguras entre ambos puntos.
+
+Por último, la aplicación “Employee Tracker” se implementó utilizando sockets UDP, ya que la versión de Python disponible en Cisco Packet Tracer no soporta adecuadamente TCP. A causa de restricciones en la simulación del módulo Bluetooth en PC4, los paquetes BLE fueron simulados, generando cada segundo un mensaje con coordenadas XYZ y estado de actividad, representando el movimiento del empleado en tiempo real dentro del entorno de red.
+
 ## 5. Retos y Soluciones
 
 ### Desafíos Técnicos
