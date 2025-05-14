@@ -38,14 +38,7 @@ Los ajustes de configuración fueron aplicados para garantizar el funcionamiento
 
 ![image](https://github.com/user-attachments/assets/5f8387e5-e85f-43c8-9f7b-619e81059320)
 
-
-### Servicios Configurados
-
 ## 3. Configuración y Resultados
-
-### Topología y Direccionamiento
-Se documenta el direccionamiento de la red en IPv4 e IPv6, con la configuración de subredes y las direcciones asignadas a los diferentes dispositivos y segmentos de la red.
-
 ### Filtros y Seguridad
 
 # Configuración de Protocolos de Enrutamiento y VPN
@@ -192,6 +185,10 @@ def main():
 if _name_ == "_main_":
     main()
 ```
+### Salida
+
+![image](https://github.com/user-attachments/assets/a3bdf3ea-847a-4305-bc07-40051d06ca30)
+
 
 ## 4. Resultados y Análisis
 
