@@ -91,44 +91,10 @@ ISP_FL#
 ## Configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
 ### Objetivo
 La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**.
-### Fase 1: Configuración de **ISAKMP** para la autenticación
-Primero configuramos la **fase 1** de la VPN, que es responsable de la autenticación y establecimiento de la conexión.
-### Comandos utilizados en **ISP_BOG** y **ISP_ESP**:
-```bash
-crypto isakmp policy 10
- encryption aes 256
- hash sha
- authentication pre-share
- group 2
- lifetime 86400
-```
-### Fase 2: Configuración de **IPsec** para el cifrado
-Una vez que la **fase 1** se establece, configuramos **IPsec** para cifrar el tráfico de la red que atraviesa el túnel.
-### Comandos utilizados en **ISP_BOG** y **ISP_ESP**:
-```bash
-crypto ipsec transform-set ESP-AES-SHA esp-aes esp-sha-hmac
-```
-### Configuración del **crypto map** y su aplicación a las interfaces de salida
-Para que los routers envíen el tráfico a través del túnel, se configuró un **crypto map** que aplica la política de **IPsec**.
-### Comandos utilizados en **ISP_BOG** y **ISP_ESP**:
-```bash
-crypto map VPN-MAP 10 ipsec-isakmp
- set peer 80.106.81.17  # Dirección de ISP_ESP (desde ISP_BOG)
- set transform-set ESP-AES-SHA
- match address 101  # ACL para el tráfico que debe pasar por el túnel
-```
-### Aplicación del **crypto map** a la interfaz de salida
-```bash
-interface Serial0/2/1  # O la interfaz correspondiente
- crypto map VPN-MAP
-```
-### Configuración de la ACL para definir qué tráfico pasa por el túnel
-Se creó una **ACL** para especificar qué tráfico debe ser enviado a través del túnel.
+### 
+### Configuración de la ACL
 ### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
-```bash
-ip access-list extended VPN_TRAFFIC
- permit ip 10.0.0.0 0.0.0.255 10.0.0.0 0.0.0.255
-```
+
 ### Salida de la configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
 ![image](https://github.com/user-attachments/assets/d45bc3dd-659c-48c2-95cf-bdaf1d764c87)
 
@@ -136,16 +102,15 @@ ip access-list extended VPN_TRAFFIC
 Una vez configurado, puedes verificar el estado del túnel **ISAKMP** (Fase 1) y **IPsec** (Fase 2):
 - **Verificar la fase 1 (ISAKMP)**:
 ```bash
-show crypto isakmp sa
+
 ```
 - **Verificar la fase 2 (IPsec)**:
 ```bash
-show crypto ipsec sa
+
 ```
 - **Verificar la conectividad**:
 ```bash
-ping 10.0.0.2  # Desde ISP_BOG a ISP_ESP
-ping 10.0.0.1  # Desde ISP_ESP a ISP_BOG
+
 ```
 
 
