@@ -86,10 +86,10 @@ ISP_FL#
 La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**, se utilizo RIP para la correcta conectividad 
 ### 
 ## Configuración del Túnel IPsec con RIP
-#ISP_BOG
+##ISP_BOG
 ![Imagen de WhatsApp 2025-05-14 a las 09 41 50_a6eee6c3](https://github.com/user-attachments/assets/ebba4ab4-dfea-44b3-a8dd-f894129dcb35)
 ---
-#ISP_EPS
+##ISP_ESP
 ![Imagen de WhatsApp 2025-05-14 a las 09 42 42_71095afc](https://github.com/user-attachments/assets/c6f1561d-fa6f-45e2-ae23-e1f6b623c10c)
 ---
 ### Descripción del Túnel IPsec con RIP
@@ -99,23 +99,8 @@ El **túnel IPsec** entre **ISP_BOG** e **ISP_ESP** fue configurado para garanti
  **Configuración de RIP**:  
    **RIP** fue configurado para intercambiar las rutas **IPv4** entre **ISP_BOG** e **ISP_ESP**. La red **IPv4** de **ISP_BOG** fue configurada para propagar las rutas mediante **RIP**.
 
-### Salida de la configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
 
-### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
-
-
-### Verificación del túnel VPN IPsec
-
-- **Verificar la conectividad**:
-```bash
-
-```
-
-### Configuración de la ACL
 ## Configuración de Access Control Lists (ACLs)
-
-### Descripción de las ACLs
-
 Se configuraron **Access Control Lists (ACLs)** en los routers para controlar el tráfico entre las diferentes **VLANs** y limitar el acceso a ciertos servicios. Las **ACLs** se utilizaron para:
 
 1. **VLAN 30**: Permitir el acceso **HTTP** (puerto 80) solo a los **usuarios invitados** en las intranets de **Bogotá** y **Madrid**.
