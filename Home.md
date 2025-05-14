@@ -262,7 +262,8 @@ Cada miembro del equipo participó activamente en el diseño y la implementació
 
 
 ## 8. Referencias
-[1]Jonathan Cortes, "Configuración para IPv6 - OSPFv3," *YouTube*, 7 julio 2014. [Video]. Disponible en: https://youtu.be/2tLgFSYBpok?si=u6ZuiTG-uNRj_d8
+[1]Jonathan Cortes, "Configuración para IPv6  e IPv4- OSPFv2," *YouTube*, 7 julio 2014. [Video]. Disponible en: https://youtu.be/2tLgFSYBpok?si=u6ZuiTG-uNRj_d8
 [2]Networking Academy, "IPSec Site to Site VPN Tunnel Configuration on Packettracer | Networking Academy | #ipsec | #tunnel," *YouTube*, hace 2 años. [Video]. Disponible en: https://youtu.be/eBo1eujuDM0?si=K9a4TlzA1H-vSS0F
+[3]Network Warriors, "Configurar Túnel IPV6 a IPV4 en Router Cisco (Packet Tracer) OSPF, RIPV6," *YouTube*, hace 6 años. [Video]. Disponible en: https://youtu.be/5mWMjAIPA8o?si=Iq4bqRR8MtR9fWBV
 
 
