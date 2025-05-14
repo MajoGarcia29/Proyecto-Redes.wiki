@@ -256,11 +256,63 @@ Además, ajustamos la configuración de **IPsec** para que fueran compatibles co
 
 
 ## 7. Contribuciones del Equipo
+## Contribuciones del Equipo
 
-Cada miembro del equipo participó activamente en el diseño y la implementación de la red, con roles definidos en la configuración de la topología, la implementación de la VPN y el desarrollo de la solución de seguimiento remoto. Las actividades de cada miembro fueron las siguientes:
+### Santiago Torres Porras
 
+Santiago desempeñó un papel esencial en la creación y configuración de la infraestructura de red para el proyecto. Sus responsabilidades incluyeron:
 
+- **Diseño de la topología de red**: Elaboró el esquema de interconexión entre dispositivos, asegurando una estructura eficiente y escalable para la red corporativa.
 
+- **Conexión física de dispositivos**: Realizó las conexiones físicas entre routers, switches y otros dispositivos, garantizando la correcta comunicación entre ellos.
+
+- **Asignación de direcciones IP**: Asignó direcciones IP estáticas y dinámicas a los dispositivos, optimizando el uso del espacio de direcciones y facilitando la administración de la red.
+
+- **Configuración de DHCP**: Implementó el servicio de **DHCP** para la asignación automática de direcciones IP a los dispositivos clientes, simplificando la administración de la red.
+
+- **Implementación de ACLs**: Diseñó y configuró **Access Control Lists (ACLs)** para controlar el acceso a recursos específicos, mejorando la seguridad de la red.
+
+- **Configuración de DNS**: Estableció el servicio de **DNS** para la resolución de nombres de dominio, facilitando el acceso a servicios internos y externos.
+
+- **Documentación técnica**: Redactó la documentación detallada de la configuración de la red, incluyendo diagramas de topología y descripciones de la configuración de dispositivos.
+
+- **Verificación y pruebas**: Realizó pruebas de conectividad y rendimiento para asegurar que la red funcionara según lo previsto y cumpliera con los requisitos del proyecto.
+
+Su enfoque meticuloso y su atención al detalle fueron fundamentales para establecer una infraestructura de red sólida y segura, que sirvió como base para la implementación de otros servicios y aplicaciones en el proyecto.
+
+### María José García
+
+María José se encargó de la implementación de los protocolos de enrutamiento y la configuración de servicios de seguridad en la red. Sus contribuciones incluyeron:
+
+- **Implementación de OSPF y EIGRP**: Configuró los protocolos de enrutamiento **OSPF** y **EIGRP** en los routers correspondientes, asegurando la correcta propagación de rutas y la eficiencia en el enrutamiento de tráfico.
+
+- **Configuración de túneles IPsec con RIP**: Estableció túneles **IPsec** entre las sedes de Bogotá y Madrid, utilizando **RIP** para el intercambio de rutas, garantizando una comunicación segura y eficiente entre las sedes.
+
+- **Resolución de problemas de conectividad**: Identificó y solucionó problemas de conectividad entre diferentes segmentos de la red, asegurando una comunicación fluida y sin interrupciones.
+
+- **Documentación técnica**: Contribuyó a la redacción de la documentación técnica del proyecto, detallando las configuraciones realizadas y los procedimientos seguidos.
+
+- **Preparación de la presentación**: Participó activamente en la elaboración de la presentación del proyecto, destacando los aspectos técnicos y los logros alcanzados.
+
+### Juan Diego Rojas
+
+Juan Diego se centró en el desarrollo de la aplicación de seguimiento de empleados y la implementación de la solución Beacon BLE. Sus responsabilidades incluyeron:
+
+- **Desarrollo de la aplicación Tracker**: Diseñó y desarrolló la aplicación **Tracker**, que permite el seguimiento en tiempo real de la ubicación y actividad de los empleados mediante la tecnología **Beacon BLE**.
+
+- **Implementación de sockets TCP**: Configuró y gestionó los **sockets TCP** para la comunicación entre la aplicación **Tracker** y el servidor de seguimiento, asegurando una transmisión de datos eficiente y segura.
+
+- **Simulación de Beacons BLE**: Implementó la simulación de **Beacons BLE** en la red de Bogotá, permitiendo la detección y seguimiento de los empleados en tiempo real.
+
+- **Configuración de VPN IPsec y RIP**: Contribuyó a la configuración de los túneles **IPsec** y el protocolo de enrutamiento **RIP**, asegurando una comunicación segura y eficiente entre las diferentes sedes.
+
+- **Desarrollo de la interfaz de usuario**: Diseñó y desarrolló la interfaz de usuario de la aplicación **Tracker**, asegurando una experiencia de usuario intuitiva y funcional.
+
+- **Documentación técnica**: Redactó la documentación técnica relacionada con la aplicación **Tracker**, incluyendo instrucciones de instalación y uso.
+
+- **Preparación de la presentación**: Participó activamente en la elaboración de la presentación del proyecto, destacando la solución tecnológica implementada y su impacto en la organización.
+
+---
 ## 8. Referencias
 [1]Jonathan Cortes, "Configuración para IPv6  e IPv4- OSPFv2," *YouTube*, 7 julio 2014. [Video]. Disponible en: https://youtu.be/2tLgFSYBpok?si=u6ZuiTG-uNRj_d8
 [2]Networking Academy, "IPSec Site to Site VPN Tunnel Configuration on Packettracer | Networking Academy | #ipsec | #tunnel," *YouTube*, hace 2 años. [Video]. Disponible en: https://youtu.be/eBo1eujuDM0?si=K9a4TlzA1H-vSS0F
