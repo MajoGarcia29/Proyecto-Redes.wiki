@@ -264,10 +264,23 @@ Las listas de control de acceso (ACLs) configuradas para segmentar las VLANs y e
 
 El despliegue de direcciones IPv6 cumplió con los objetivos establecidos. Se asignaron prefijos /64 en las sedes de Bogotá y Madrid, y se realizaron pruebas de conectividad con pings IPv6, registrando latencias internas inferiores a 10 ms. La coexistencia de IPv4 e IPv6 en los routers fronterizos demostró la viabilidad de una transición escalonada, con interoperabilidad confirmada en la DMZ y servicios web activos operando bajo IPv6.
 
-### Recomendaciones
+## Recomendaciones
 
+1. Es fundamental que se realice una planificación detallada de la red antes de comenzar con la implementación, definiendo claramente los requisitos de cada área y cómo se interconectarán. Esto incluye considerar tanto el uso de IPv4 como de IPv6, y planificar adecuadamente las subredes para facilitar la gestión y expansión futura de la red.
+	
+2. Al configurar los routers y switches, se debe tener clara la segmentación del tráfico. Las VLANs son una herramienta útil para aislar el tráfico entre distintas áreas, lo que mejora la seguridad y el rendimiento de la red. Además, es necesario configurar el enrutamiento dinámico, como EIGRP y OSPF, para optimizar la comunicación entre las diferentes redes.
+	
+3. Después de configurar los dispositivos, se deben realizar pruebas de conectividad para asegurarse de que el tráfico fluya correctamente tanto en IPv4 como en IPv6. También se debe verificar que las VPN IPsec entre las sedes estén funcionando correctamente. En caso de encontrar problemas, será necesario revisar las configuraciones de las interfaces y las rutas.
+	
+4. Es importante planificar bien la red antes de empezar, entendiendo qué necesita cada área y cómo se conectarán entre sí. Esto incluye decidir el uso de IPv4 e IPv6 y dividir la red en subredes para que sea más fácil gestionarla y ampliarla en el futuro.
+	
+5. Cuando se configuran los routers y switches, se debe pensar en cómo segmentar el tráfico. Usar VLANs es útil para separar el tráfico entre diferentes áreas y mejorar tanto la seguridad como el rendimiento. También es necesario configurar el enrutamiento dinámico, como EIGRP u OSPF, para que las redes se comuniquen de manera eficiente.
 
+6. Tras configurar los dispositivos, es fundamental probar la conectividad para asegurarse de que el tráfico fluye correctamente, tanto en IPv4 como en IPv6. También es clave comprobar que las VPN IPsec entre las sedes estén funcionando bien. Si hay problemas, hay que revisar las configuraciones de las interfaces y las rutas.
 
+7. La seguridad de la red no debe descuidarse. Se deben implementar medidas de protección, como políticas de firewall, autenticación robusta y control de acceso para proteger la información y los sistemas.
+
+8. Finalmente, es crucial documentar todos los aspectos de la red: configuraciones, direcciones IP, rutas y cualquier cambio que se realice. Esto facilita el mantenimiento, la resolución de problemas y la expansión futura de la red.
 
 ## 7. Contribuciones del Equipo
 ## Contribuciones del Equipo
