@@ -190,7 +190,7 @@ if _name_ == "_main_":
 
 ## 4. Resultados y Análisis
 
-
+---
 ## 5. Retos y Soluciones
 
 ### Desafíos Técnicos
@@ -203,7 +203,6 @@ Durante la configuración del **DHCP** y del **DNS Server**, surgieron varios er
 ### Configuración de la VPN IPsec
 
 En cuanto a la **VPN IPsec**, uno de los principales desafíos fue la confusión que ocurrió al momento de introducir los primeros comandos de configuración. Hubo un problema de compatibilidad de versiones entre los dispositivos, lo que impidió que los comandos fueran interpretados correctamente en las primeras pruebas. Este problema se resolvió después de revisar la versión del software y realizar ajustes en los comandos, lo que permitió que la configuración del túnel IPsec fuera exitosa.
-## Respuestas a las Preguntas del Proyecto
 
 ## Respuestas a las Preguntas del Proyecto
 ### 1. ¿Qué método(s) de asignación se debe(n) configurar? ¿En qué terminales se deben configurar los servicios requeridos?
@@ -217,7 +216,6 @@ En cuanto a la **VPN IPsec**, uno de los principales desafíos fue la confusión
 - **DHCP** debe configurarse en los **routers** que distribuyen direcciones IP a los dispositivos de la red.
 - **Direcciones Estáticas** deben configurarse directamente en los **servidores** y **routers** correspondientes.
 
----
 
 ### 2. ¿Dónde se deben ubicar los ACLs?
 
