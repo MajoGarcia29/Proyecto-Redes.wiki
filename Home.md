@@ -66,13 +66,6 @@ router eigrp 80
 ```
 ### Configuración de **EIGRP**
 ![image](https://github.com/user-attachments/assets/eb5d2c4a-1700-4392-a194-87f989d98f46)
-## Configuración de **OSPFv2** en **ISP_FL**
-En **ISP_FL**, configuramos **OSPFv2** para manejar el enrutamiento **IPv4** entre las redes internas y el tráfico hacia las intranets de **ISP_NET** y **ISP_BOG**.
-### Comandos utilizados en **ISP_FL**:
-```bash
-router ospf 1
- network 10.0.0.0 0.0.0.255 area 0
-```
 ### Configuración de **OSPFv2** en **ISP_FL**
 Se usaron los siguientes comandos de configuración con su respectiva respuesta:
 ```bash
@@ -90,39 +83,112 @@ ISP_FL#
 ```
 ## Configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
 ### Objetivo
-La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**.
+La **VPN IPsec** fue configurada para asegurar la comunicación entre **ISP_BOG** e **ISP_ESP** a través de **Internet** (que está basado en **IPv4**), mientras que los servicios en la **DMZ** son **IPv6**, se utilizo RIP para la correcta conectividad 
 ### 
-### Configuración de la ACL
-### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
+## Configuración del Túnel IPsec con RIP
+
+
+### Descripción del Túnel IPsec con RIP
+El **túnel IPsec** entre **ISP_BOG** e **ISP_ESP** fue configurado para garantizar una **comunicación segura** entre las sedes de **Bogotá** y **Madrid** a través de **Internet**. Se utilizó **RIP** para el intercambio de rutas **IPv4** y **IPsec** para cifrar el tráfico de estas rutas.
+
+### Configuración de RIP e IPsec en **ISP_BOG** e **ISP_ESP**
+ **Configuración de RIP**:  
+   **RIP** fue configurado para intercambiar las rutas **IPv4** entre **ISP_BOG** e **ISP_ESP**. La red **IPv4** de **ISP_BOG** fue configurada para propagar las rutas mediante **RIP**.
 
 ### Salida de la configuración de **VPN IPsec** entre **ISP_BOG** e **ISP_ESP**
-![image](https://github.com/user-attachments/assets/d45bc3dd-659c-48c2-95cf-bdaf1d764c87)
+
+### Comandos utilizados en **ISP_BOG** e **ISP_ESP**:
+
 
 ### Verificación del túnel VPN IPsec
-Una vez configurado, puedes verificar el estado del túnel **ISAKMP** (Fase 1) y **IPsec** (Fase 2):
-- **Verificar la fase 1 (ISAKMP)**:
-```bash
 
-```
-- **Verificar la fase 2 (IPsec)**:
-```bash
-
-```
 - **Verificar la conectividad**:
 ```bash
 
 ```
 
+### Configuración de la ACL
+## Configuración de Access Control Lists (ACLs)
+
+### Descripción de las ACLs
+
+Se configuraron **Access Control Lists (ACLs)** en los routers para controlar el tráfico entre las diferentes **VLANs** y limitar el acceso a ciertos servicios. Las **ACLs** se utilizaron para:
+
+1. **VLAN 30**: Permitir el acceso **HTTP** (puerto 80) solo a los **usuarios invitados** en las intranets de **Bogotá** y **Madrid**.
+2. **VLAN 50, 65, 99**: Permitir el acceso **HTTPS** (puerto 443) a todos los usuarios de la **Intranet Bogotá**, excepto a los usuarios invitados.
+3. **VLAN 30**: Asegurar que los **usuarios de la Intranet Madrid** solo accedan al servidor web usando **HTTPS (puerto 443)**.
+
+### Configuración de las ACLs en **ISP_BOG** e **ISP_ESP**
+
+**Comandos para configurar ACLs en ISP_BOG:**
+
+
 
 ### Aplicación "Employee Tracker"
 La solución de seguimiento remoto de empleados fue desarrollada utilizando beacons BLE, con datos enviados a través de sockets TCP. Los datos del empleado, como su posición y nivel de actividad, son monitorizados en tiempo real.
+## Configuración de Sockets UDP
+
+### Descripción
+Durante el desarrollo de la solución, se intentó utilizar **TCP** para la transmisión de datos entre el **cliente (PC4)** y el **servidor (Tracker Server)**, pero no funcionó correctamente. Debido a esto, se optó por usar **UDP** como el protocolo de comunicación, ya que es más adecuado para la transmisión de datos rápidos, y cumplió con los requisitos del proyecto.
+---
+
+### Configuración de los Sockets UDP
+
+#### **Cliente (PC4)**
+
+El **cliente (PC4)** es responsable de generar y enviar los datos de la **ubicación** y **actividad** del **Beacon BLE** al **Tracker Server** utilizando **UDP**. 
+```bash
+cliente: from udp import *
+from random import randint, choice
+from time import sleep
+
+SERVER_IP = "2001:1200:FC14:10::12"
+SERVER_PORT = 12345
+estados = ["En reposo", "En movimiento", "Alta actividad"]
+beacon_id = "Beacon001"
+
+def main():
+    global socket
+    socket = UDPSocket()
+    socket.begin(12346)  # Puerto local del cliente
+
+    while True:
+        x = randint(0, 100)
+        y = randint(0, 100)
+        estado = choice(estados)
+        mensaje = "{},{},{},{}".format(beacon_id, x, y, estado)
+        print("Enviando: " + mensaje)
+        socket.send(SERVER_IP, SERVER_PORT, mensaje)
+        sleep(1)
+
+if _name_ == "_main_":
+    main()
+```
+#### **Servidor (Tracker Server)**
+```bash
+Servido:from udp import *
+from random import randint
+
+def onUDPReceive(ip, port, data):
+    print("Recibido de", ip, ":", data)
+        return
+    respuesta = data.upper()
+    socket.send(ip, port, respuesta)
+    print("Respuesta enviada a " + ip + ":" + str(port) + " - " + respuesta)
+
+def main():
+    global socket
+    socket = UDPSocket()
+    socket.onReceive(onUDPReceive)
+    print(socket.begin(12345)) 
+    while True:
+        pass
+
+if _name_ == "_main_":
+    main()
+```
 
 ## 4. Resultados y Análisis
-
-### Flujo de Datos de "Tracker App" a "Tracker Dashboard"
-
-
-### Evaluación de SNMP
 
 
 ## 5. Retos y Soluciones
@@ -137,9 +203,40 @@ Durante la configuración del **DHCP** y del **DNS Server**, surgieron varios er
 ### Configuración de la VPN IPsec
 
 En cuanto a la **VPN IPsec**, uno de los principales desafíos fue la confusión que ocurrió al momento de introducir los primeros comandos de configuración. Hubo un problema de compatibilidad de versiones entre los dispositivos, lo que impidió que los comandos fueran interpretados correctamente en las primeras pruebas. Este problema se resolvió después de revisar la versión del software y realizar ajustes en los comandos, lo que permitió que la configuración del túnel IPsec fuera exitosa.
+## Respuestas a las Preguntas del Proyecto
 
+## Respuestas a las Preguntas del Proyecto
+### 1. ¿Qué método(s) de asignación se debe(n) configurar? ¿En qué terminales se deben configurar los servicios requeridos?
 
-### Soluciones Implementadas
+**Métodos de Asignación**:
+- Para la asignación eficiente de direcciones IP, se deben configurar los siguientes métodos de asignación:
+  - **DHCP**: Se configura en los routers para la asignación dinámica de direcciones IP a los dispositivos dentro de la red.
+  - **Direcciones Estáticas**: Se configuran manualmente en dispositivos críticos, como servidores y routers.
+
+**Terminales de Configuración**:
+- **DHCP** debe configurarse en los **routers** que distribuyen direcciones IP a los dispositivos de la red.
+- **Direcciones Estáticas** deben configurarse directamente en los **servidores** y **routers** correspondientes.
+
+---
+
+### 2. ¿Dónde se deben ubicar los ACLs?
+
+Las **ACLs (Access Control Lists)** se deben ubicar en las interfaces de los **routers** que gestionan el tráfico entre las **VLANs** o entre las redes internas y la **DMZ**. Las **ACLs** se deben aplicar en:
+- **Interfaces de entrada (ISP_BOG)** para filtrar el tráfico antes de que ingrese a la red.
+- **Interfaces de salida (ISP_ESP)** si se requiere filtrar el tráfico antes de que salga de la red.
+
+### 3. ¿En qué interfaces se deben configurar OSPF o EIGRP? OSPF versión 2.
+**Respuesta**:  
+**OSPF** fue configurado en los routers **ISP_BOG**, **ISP_FL** e **ISP_ESP**, ya que estos son los routers principales que interconectan las diferentes redes de **IPv4**. En **ISP_BOG** y **ISP_ESP**, que son los **routers de frontera**, se configuraron tanto **OSPF** como **EIGRP**, con las respectivas interfaces de cada uno. En **ISP_NET**, **EIGRP** fue configurado para manejar el enrutamiento de **IPv4** entre las redes internas.
+
+### 4. ¿Qué es Tunneling VPN con IPsec? ¿Dónde se debe configurar?
+**Respuesta**:  
+El **túnel VPN con IPsec** se utilizó para garantizar la seguridad de las comunicaciones entre **ISP_BOG** e **ISP_ESP**, que son los **routers de frontera**. Este túnel asegura que las rutas de **RIP** estén cifradas y protegidas. La configuración de **VPN IPsec** se realizó en las interfaces **Serial0/2/1** de ambos routers, que son las que interconectan las sedes de **Bogotá** y **Madrid**.
+
+### 5. ¿Qué servicio debe configurar para denegar el uso de SNMP a las demás VLANs?
+**Respuesta**:  
+Se debe configurar una **ACL (Access Control List)** para restringir el tráfico **SNMP** (puerto 161) de las **VLANs no autorizadas**. Las **ACLs** se aplican en las interfaces de los routers que permiten el acceso a **SNMP**, denegando el acceso de las **VLANs no autorizadas**, como ya fue mencionado anteriormente.
+
 ## Soluciones Implementadas
 
 ### Soluciones para el DHCP y DNS Server
@@ -152,7 +249,7 @@ En cuanto al **DNS Server**, verificamos que las configuraciones de reenvío de 
 
 En cuanto al problema de compatibilidad de versiones en la configuración de la **VPN IPsec**, la solución consistió en realizar una verificación exhaustiva de la versión de **Cisco IOS** utilizada en los dispositivos. Tras identificar que algunos comandos no eran compatibles con la versión instalada, actualizamos el software de los dispositivos involucrados.
 
-Además, ajustamos la configuración de **ISAKMP** y **IPsec** para que fueran compatibles con las versiones más antiguas de **Cisco IOS**. Este ajuste permitió que los comandos fueran interpretados correctamente y, finalmente, el túnel IPsec se estableció sin más problemas. También, se revisaron los parámetros de cifrado y autenticación para asegurarnos de que estuvieran alineados con las mejores prácticas de seguridad.
+Además, ajustamos la configuración de **IPsec** para que fueran compatibles con las versiones más antiguas de **Cisco IOS**. Este ajuste permitió que los comandos fueran interpretados correctamente y, finalmente, el túnel IPsec se estableció sin más problemas. También, se revisaron los parámetros de cifrado y autenticación para asegurarnos de que estuvieran alineados con las mejores prácticas de seguridad.
 
 
 ## 6. Conclusiones y Recomendaciones
